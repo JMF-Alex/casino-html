@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Port Marigold: a little cartoon town with 13 games, errands and parcels to run. Play chips only.">
+  <title>Port Marigold</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23f2a71b'/><circle cx='50' cy='50' r='20' fill='%23b8620f'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+  <canvas id="scene" aria-label="3D town. Press M for a list of every building."></canvas>
+  <div id="loading">Unlocking the doors…<noscript> JavaScript is required.</noscript></div>
+
+  <div id="hud">
+    <div class="wallet">
+      <span id="pname"></span>
+      <strong><i class="coin"></i> <span id="chips">0</span></strong>
+      <span class="lvl"><span id="level">Level 1</span><span class="bar"><i id="xpfill"></i></span></span>
+    </div>
+    <div class="tools">
+      <button id="mapBtn" type="button">Map</button>
+      <button id="questBtn" type="button">Journal</button>
+      <button id="helpBtn" type="button">Guide</button>
+      <button id="menuBtn" type="button">Settings</button>
+      <button id="mute" type="button">Sound on</button>
+    </div>
+    <div id="job" hidden><i id="jobArrow" aria-hidden="true"></i><span id="jobText"></span></div>
+    <button id="minimapBtn" type="button" aria-label="Open the town map"><canvas id="minimap" width="188" height="152"></canvas></button>
+    <button id="bailout" type="button" class="primary wiggle" hidden>Out of chips? Get 500 free</button>
+    <button id="prompt" type="button" class="primary" hidden></button>
+  </div>
+
+  <aside id="panel" hidden aria-label="Game controls"></aside>
+  <div id="coach" hidden role="status"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <dialog id="menu" aria-label="Journal and map"></dialog>
+  <dialog id="popup"></dialog>
+
+  <script>
+    // Browsers block ES modules on file://, so explain instead of loading forever.
+    if (location.protocol === "file:") document.getElementById("loading").textContent = "Open this folder with a local server: run  npx serve .  in it, then visit the address it prints.";
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
